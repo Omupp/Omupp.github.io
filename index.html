@@ -104,37 +104,129 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* ===== 混ぜた分 ===== */
+::selection{background:var(--cyan);color:var(--ink)}
+html{scrollbar-color:var(--cyan) var(--bg);scrollbar-width:thin;caret-color:var(--cyan)}
+html[data-mode=emergency]{--cyan:#ff3030;--line:rgba(255,48,48,.3)}
+h1,h2{text-wrap:balance}
+.hero::after{background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+/* ブラウン管: 周辺減光・細い走査線・ちらつき・走る線 */
+.crt{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse 75% 75% at center,transparent 55%,rgba(0,0,0,.36) 100%),repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.06) 2px 4px);animation:flick 4s ease-in-out infinite}
+.crt::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(42,240,228,.15) 20%,rgba(42,240,228,.3) 50%,rgba(42,240,228,.15) 80%,transparent);opacity:.5;animation:sweep 4s linear infinite}
+@keyframes flick{0%,92%,94%,100%{opacity:1}93%{opacity:.96}}
+@keyframes sweep{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
+/* 進み具合の目盛り */
+.spine{position:fixed;z-index:40;top:0;bottom:0;left:6px;width:3px;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 16px);pointer-events:none}
+.spine::after{content:"";position:absolute;inset:0;background:var(--cyan);transform-origin:top;transform:scaleY(var(--sp,0))}
+/* 題字: 色ずれが開いた所から落ち着く */
+.lead h1{display:block;width:max-content;animation:settle .42s var(--ease) both}
+@keyframes settle{from{text-shadow:12px 0 0 var(--red),-12px 0 0 var(--cyan);transform:translateX(-.04em)}}
+/* ボタン: 硬い影・磁石・押し込み */
+.btn{margin-top:1.4rem;box-shadow:6px 6px 0 var(--red);transition:background-color .18s var(--ease),color .18s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:hover{transform:translate(calc(var(--mx,0px) - 2px),calc(var(--my,0px) - 2px));box-shadow:8px 8px 0 var(--red)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--red)}
+#ch{pointer-events:auto;font:inherit;color:var(--amber);background:none;border:0;padding:.2em .6em;cursor:pointer;font-variant-numeric:tabular-nums}
+#ch:hover{background:var(--amber);color:var(--ink)}
+#pause{position:absolute;z-index:2;right:var(--pad);bottom:1.5rem;width:32px;height:32px;padding:0;border:2px solid var(--cyan);background:rgba(10,13,20,.7);cursor:pointer}
+#pause::before{content:"";position:absolute;inset:7px 8px;border-left:4px solid var(--cyan);border-right:4px solid var(--cyan)}
+#pause[aria-pressed=true]::before{inset:6px 7px 6px 10px;border:0;border-left:11px solid var(--cyan);border-top:8px solid transparent;border-bottom:8px solid transparent}
+#log{position:absolute;z-index:2;left:var(--pad);bottom:1.5rem;color:var(--muted);line-height:1.5;pointer-events:none;font-variant-numeric:tabular-nums}
+#log div{animation:evflash .6s steps(3) both}
+#log b{font-weight:400;color:var(--meme)}
+#log .bad{color:var(--red)}
+@keyframes evflash{from{background:rgba(60,200,120,.5)}to{background:transparent}}
+/* 危険帯と、スクロールの速さで走る帯 */
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--bg) 16px 32px)}
+.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:.45rem 0;color:var(--cyan);font-size:1.5rem;line-height:1.3}
+.ticker .run{display:inline-block;white-space:pre;will-change:transform}
+/* スクロールで 1 字ずつ点く一言 */
+.say{height:190vh}
+.say p{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-wrap:wrap;align-content:center;padding:0 var(--pad);font-size:clamp(2.75rem,9.4vw,9.5rem);line-height:1.15}
+.say span{display:inline-block;opacity:calc(.16 + .84*var(--o,0));transform:translateY(calc((1 - var(--o,0))*.14em))}
+/* つくったもの: 左に一覧・右に止まった舞台 */
+.works{padding-bottom:0}
+#alert{margin-bottom:2rem;background:var(--red);color:var(--ink);text-align:center;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.6;animation:blink 1s steps(1) infinite}
+#alert::before{content:"\25C0 \25C0 \25C0  "}
+#alert::after{content:"  \25B6 \25B6 \25B6"}
+#count{color:var(--amber);font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:start}
+.stagewrap{position:sticky;top:0;height:100vh;height:100dvh;background-color:var(--hue,#ff3b6b);background-image:radial-gradient(rgba(6,17,11,.17) 1.5px,transparent 1.6px);background-size:12px 12px;transition:background-color .24s var(--ease);overflow:hidden;color:var(--ink)}
+#show{width:100%;height:100%;display:block;image-rendering:pixelated}
+.ticks{position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(to bottom,var(--ink) 0 2px,transparent 2px 24px)}
+.reticle{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;pointer-events:none}
+.reticle::before,.reticle::after{content:"";position:absolute;background:var(--ink)}
+.reticle::before{left:calc(50% - 1px);top:0;bottom:0;width:2px}
+.reticle::after{top:calc(50% - 1px);left:0;right:0;height:2px}
+.scale{position:absolute;left:2rem;bottom:1.5rem;width:6.5rem;padding-top:.45rem;border-top:3px solid var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+#stamp{position:absolute;right:1.75rem;top:1.75rem;transform:rotate(-5deg);border:4px solid var(--ink);padding:.05em .5em;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.3}
+#chibi{top:auto;bottom:0;margin-top:0}
+.works li{position:relative;overflow:hidden;transition:opacity .24s var(--ease)}
+.works li:not(.now){opacity:.3}
+.works li::before{content:attr(data-n);position:absolute;right:-.04em;bottom:-.24em;font-size:clamp(9rem,25vw,23rem);line-height:1;color:rgba(42,240,228,.08);pointer-events:none}
+.works li a{min-height:62vh;align-content:center;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.works li a::before{display:none}
+.works li a:hover,.works li a:focus-visible{padding-left:var(--pad);background:var(--c,var(--meme))}
+.works .name{transition:transform .24s var(--ease)}
+.works li a:hover .name,.works li a:focus-visible .name{transform:translateX(.3em)}
+/* 段々の色帯と、塗りが走るリンク */
+.thermal{height:28px;background:linear-gradient(90deg,#ffd76a 0 14%,#ffb62e 14% 28%,#ff3b6b 28% 42%,#ff4fa3 42% 57%,#2af0e4 57% 71%,#3f7bff 71% 85%,#101830 85% 100%)}
+.end a.big::after{content:attr(data-t);position:absolute;inset:0;background:var(--ink);color:var(--meme);clip-path:inset(0 100% 0 0);transition:clip-path .42s var(--ease)}
+.end a.big:hover::after,.end a.big:focus-visible::after{clip-path:inset(0)}
+@media (max-width:719px){
+  .split{grid-template-columns:1fr}
+  .stagewrap{order:-1;height:38vh;height:38dvh;z-index:3}
+  .works li a{min-height:46vh}
+  .spine,#log{display:none}
+  #stamp{font-size:1.25rem;right:.9rem;top:.9rem}
+  .scale{left:1.4rem;bottom:.9rem}
+  .ticker{font-size:1.25rem}
+  #pause{bottom:auto;top:4.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .crt,.crt::after{animation:none}
+  .say span{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<div class="crt" aria-hidden="true"></div>
+<div class="spine" aria-hidden="true"></div>
 
 <header class="hero" id="hero">
   <canvas id="stage" aria-hidden="true"></canvas>
   <div class="tags" id="tags"></div>
   <div class="bar">
     <a class="brand" href="./">Omupp</a>
+    <button id="ch" type="button" aria-label="チャンネルを替える">CH 00</button>
     <a class="out" href="https://github.com/Omupp">GitHub</a>
   </div>
+  <div id="log" aria-hidden="true"></div>
+  <button id="pause" type="button" aria-label="動きを止める" aria-pressed="false"></button>
   <div id="hud" hidden></div>
   <div class="lead" id="lead">
     <h1 data-t="OMUPP">OMUPP</h1>
-    <p>作ったものを置いています。</p>
     <a class="btn" href="https://github.com/Omupp">GitHubで見る</a>
   </div>
 </header>
+<div class="hazard" aria-hidden="true"></div>
+<div class="ticker" id="ticker" aria-hidden="true"><div class="run"></div></div>
+<section class="say" id="say"><p>作ったものを置いています。</p></section>
 
 <main>
   <section class="works">
-    <h2>つくったもの</h2>
-    <div class="list">
-    <canvas id="chibi" width="11" height="11" aria-hidden="true"></canvas>
-    <ul id="repos"></ul>
+    <div id="alert" hidden>LINK LOST</div>
+    <h2>つくったもの <span id="count"></span></h2>
+    <div class="split">
+    <div class="list"><ul id="repos"></ul></div>
+    <div class="stagewrap"><canvas id="show" aria-hidden="true"></canvas><div class="ticks" aria-hidden="true"></div><div class="reticle" aria-hidden="true"></div><div class="scale" id="deg" aria-hidden="true"></div><div id="stamp" aria-hidden="true"></div><canvas id="chibi" width="11" height="11" aria-hidden="true"></canvas></div>
     </div>
   </section>
 </main>
 
+<div class="thermal" aria-hidden="true"></div>
 <footer class="end">
-  <a class="big" href="https://github.com/Omupp">github.com/Omupp</a>
+  <a class="big" data-t="github.com/Omupp" href="https://github.com/Omupp">github.com/Omupp</a>
   <small>&copy; 2026 Omupp　空の写真: The Met Open Access</small>
 </footer>
 
@@ -148,9 +240,9 @@ a{color:inherit}
     { name: 'GET-Text-Recognition-Preaching', url: 'https://github.com/Omupp/GET-Text-Recognition-Preaching', lang: 'Python', desc: 'Discord Bot code that responds to banned words and returns a warning message' }
   ];
   const ul = document.getElementById('repos'), tags = document.getElementById('tags');
-  const HUES = ['#ff3b6b', '#3cc878', '#ffb62e', '#2af0e4', '#b78cff'];
+  const HUES = ['#ff3b6b', '#3cc878', '#ffb62e', '#2af0e4', '#3f7bff'];
   const span = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
-  let hot = -1, onRepos = () => {}, typing = 0;
+  let hot = -1, onRepos = () => {}, onRepos2 = () => {}, typing = 0; var paused = false;
   const hud = document.getElementById('hud');
   // 立体に乗せると、右下の枠に中身が 1 字ずつ出る
   function setHot(i) {
@@ -164,9 +256,9 @@ a{color:inherit}
   }
 
   function renderRepos() {
-    ul.replaceChildren(...REPOS.map(r => {
-      const li = document.createElement('li'), a = document.createElement('a');
-      a.href = r.url; a.append(span('name', r.name));
+    ul.replaceChildren(...REPOS.map((r, i) => {
+      const li = document.createElement('li'), a = document.createElement('a'); li.dataset.n = String(i + 1).padStart(2, '0');
+      a.href = r.url; a.style.setProperty('--c', HUES[i % HUES.length]); a.append(span('name', r.name));
       if (r.lang) a.append(span('lang', r.lang));
       if (r.date) a.append(span('date', r.date));
       if (r.desc) a.append(span('desc', r.desc));
@@ -181,7 +273,7 @@ a{color:inherit}
     const me = document.createElement('a'); me.href = `https://github.com/${USER}`; me.textContent = `github.com/${USER}`; me.style.setProperty('--c', '#f4efe6');
     me.addEventListener('pointerenter', () => setHot(99)); me.addEventListener('pointerleave', () => setHot(-1));
     tags.append(me);
-    onRepos();
+    onRepos(); onRepos2();
   }
   renderRepos();
   fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`)
@@ -190,9 +282,10 @@ a{color:inherit}
       const skip = new Set([USER.toLowerCase(), `${USER.toLowerCase()}.github.io`]);
       const rows = list.filter(r => !r.fork && !r.archived && !skip.has(r.name.toLowerCase()));
       if (!rows.length) return;
+      netOk();
       REPOS = rows.map(r => ({ name: r.name, url: r.html_url, lang: r.language, desc: r.description, date: (r.pushed_at || '').slice(0, 10) }));
       renderRepos();
-    }).catch(() => {});
+    }).catch(() => { netFail(); });
 
   // ---- 一覧の係のちびメメ（メメっちの姿・頭に入力待ちの印） ----
   {
@@ -217,10 +310,6 @@ a{color:inherit}
       y = to;
     };
     const rowOf = e => { const li = e.target.closest && e.target.closest('li'); return li ? li.offsetTop : 0; };
-    ul.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') go(rowOf(e)); });
-    ul.addEventListener('pointerleave', () => go(0));
-    ul.addEventListener('focusin', e => go(rowOf(e)));
-    ul.addEventListener('focusout', () => go(0));
     if (!calm) {
       setInterval(() => { caret = !caret; paint(); }, 550);
       const blink = () => { shut = true; paint(); setTimeout(() => { shut = false; paint(); setTimeout(blink, 2500 + Math.random() * 3500); }, 140); };
@@ -386,7 +475,7 @@ a{color:inherit}
       sp.el.style.transform = `translate(${Math.round(sp.x)}px,${Math.round(sp.y)}px) translateX(-50%)`;
     });
     // メメ
-    const mx = Math.round(meme.x * (Wb - MW * K)), my = Math.round(Hb - 4 - MH * K - meme.hop * K + (1 - boot) * 0), rows = [...MEME, ...FEET[meme.frame]], shut = meme.blink > 0;
+    const lo = W < 720 ? 0 : .3, mx = Math.round((lo + meme.x * (1 - lo)) * (Wb - MW * K)), my = Math.round(Hb - 4 - MH * K - meme.hop * K + (1 - boot) * 0), rows = [...MEME, ...FEET[meme.frame]], shut = meme.blink > 0;
     rows.forEach((row, j) => { for (let i = 0; i < MW; i++) {
       let ch = row[meme.dir > 0 ? i : MW - 1 - i]; if (ch === '.') continue; if (shut && ch === 'k') ch = 'g';
       for (let b = 0; b < K; b++) for (let a = 0; a < K; a++) put(mx + i * K + a, my + j * K + b, MC[ch]);
@@ -411,12 +500,12 @@ a{color:inherit}
     requestAnimationFrame(step);
   }
   function setRunning() {
-    const want = !still && visible && !document.hidden;
+    const want = !still && visible && !document.hidden && !paused;
     if (want && !running) { running = true; last = performance.now(); requestAnimationFrame(step); }
     else if (!want) running = false;
   }
   if (!still) {
-    const toX = e => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(1, ((e.clientX - r.left) - MW * K * S / 2) / (W - MW * K * S))); };
+    const toX = e => { const r = cv.getBoundingClientRect(); const lo = W < 720 ? 0 : .3; return Math.max(0, Math.min(1, (((e.clientX - r.left) - MW * K * S / 2) / (W - MW * K * S) - lo) / (1 - lo))); };
     hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { meme.target = toX(e); lastPointer = performance.now(); } });
     cv.addEventListener('pointerdown', e => { meme.target = toX(e); lastPointer = performance.now(); if (!meme.air) { meme.air = true; meme.vy = 24; } });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; setRunning(); }).observe(hero);
@@ -425,6 +514,91 @@ a{color:inherit}
   new ResizeObserver(() => { layout(); draw(performance.now()); }).observe(hero);
   document.fonts && document.fonts.ready.then(() => { layout(); draw(performance.now()); });
   layout(); draw(performance.now()); setRunning();
+
+  // ===== 混ぜた分 =====
+  // 出来事の記録（左下）。出すのは本当に起きたことだけ
+  const logEl = document.getElementById('log');
+  function logLine(text, ok) { const d = document.createElement('div'), b = document.createElement(ok === false ? 'span' : 'b'); if (ok === false) b.className = 'bad'; b.textContent = ok === false ? 'LOST ' : 'OK   '; d.append(b, text); logEl.append(d); while (logEl.children.length > 6) logEl.firstChild.remove(); }
+  function netOk() { setTimeout(() => { logLine('api.github.com'); REPOS.slice(0, 3).forEach((r, i) => setTimeout(() => logLine((r.date || '') + ' ' + r.name), 260 * (i + 1))); }, 300); }
+  function netFail() {
+    document.documentElement.dataset.mode = 'emergency'; document.getElementById('alert').hidden = false;
+    CYAN[0] = 255; CYAN[1] = 48; CYAN[2] = 48; logLine('api.github.com', false);
+  }
+  document.fonts && document.fonts.ready.then(() => logLine('DotGothic16'));
+
+  // チャンネル: 押すと空に映る写真が替わる
+  const chEl = document.getElementById('ch'); let ch = 1 + Math.floor(Math.random() * 98);
+  const showCh = () => { chEl.textContent = 'CH ' + String(ch).padStart(2, '0'); };
+  showCh(); sigI = ch % SIG.length - 1;
+  chEl.addEventListener('click', () => { ch = ch % 99 + 1; showCh(); sigI = ch % SIG.length - 1; nextSig = 0; });
+
+  // 一時停止
+  const pauseEl = document.getElementById('pause');
+  pauseEl.addEventListener('click', () => { paused = !paused; pauseEl.setAttribute('aria-pressed', paused); pauseEl.setAttribute('aria-label', paused ? '動かす' : '動きを止める'); setRunning(); });
+
+  // 磁石のボタン（±4px）
+  const btn = document.querySelector('.btn');
+  btn.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect(); btn.style.setProperty('--mx', Math.max(-4, Math.min(4, (e.clientX - r.left - r.width / 2) / r.width * 10)) + 'px'); btn.style.setProperty('--my', Math.max(-3, Math.min(3, (e.clientY - r.top - r.height / 2) / r.height * 8)) + 'px'); });
+  btn.addEventListener('pointerleave', () => { btn.style.setProperty('--mx', '0px'); btn.style.setProperty('--my', '0px'); });
+
+  // 一言を 1 字ずつに割る（割れなくても文はそのまま読める）
+  const sayEl = document.getElementById('say'), sayP = sayEl.querySelector('p'), sayText = sayP.textContent;
+  sayP.setAttribute('aria-label', sayText);
+  sayP.replaceChildren(...[...sayText].map(c => { const sp = document.createElement('span'); sp.textContent = c; sp.setAttribute('aria-hidden', 'true'); return sp; }));
+  const sayChars = [...sayP.children];
+
+  // スクロールの速さで走る帯
+  const run = document.querySelector('#ticker .run'); let tx = 0, tw = 1, vel = 0, dir = 1, lastY = scrollY, hold = false;
+  const fillTicker = () => { const one = [...REPOS.map(r => r.name), 'github.com/' + USER].join('   /   ') + '   /   '; run.textContent = one.repeat(8); tw = run.scrollWidth / 8 || 1; };
+  document.getElementById('ticker').addEventListener('pointerenter', () => hold = true);
+  document.getElementById('ticker').addEventListener('pointerleave', () => hold = false);
+
+  // つくったもの: 止まった舞台に、いま読んでいる行の立体を大きく
+  const wrap = document.querySelector('.stagewrap'), sv = document.getElementById('show'), c2 = sv.getContext('2d'), degEl = document.getElementById('deg'), stampEl = document.getElementById('stamp'), chibiEl = document.getElementById('chibi'), countEl = document.getElementById('count');
+  let cur = -1, sw = 0, sh = 0, counted = false;
+  const sizeStage = () => { const r = wrap.getBoundingClientRect(); sw = Math.ceil(r.width / 3); sh = Math.ceil(r.height / 3); sv.width = sw; sv.height = sh; };
+  const scramble = el => { const fin = el.dataset.fin || (el.dataset.fin = el.textContent), pool = '0123456789ABCDEF+-/', st = performance.now(); const go = now => { const p = Math.min(1, (now - st) / 420), k = Math.floor(p * fin.length); el.textContent = fin.slice(0, k) + [...fin.slice(k)].map(c => c === '-' ? c : pool[Math.floor(Math.random() * pool.length)]).join(''); if (p < 1) requestAnimationFrame(go); else el.textContent = fin; }; requestAnimationFrame(go); };
+  const pick = () => {
+    const mid = innerHeight * (innerWidth < 720 ? .66 : .5); let best = 0, bd = 1e9;
+    [...ul.children].forEach((li, i) => { const r = li.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    if (best === cur && ul.querySelector('.now')) return;
+    const first = cur < 0; cur = best; wrap.style.setProperty('--hue', HUES[cur % HUES.length]);
+    [...ul.children].forEach((li, i) => li.classList.toggle('now', i === cur));
+    stampEl.textContent = (REPOS[cur] && REPOS[cur].lang) || ''; stampEl.hidden = !stampEl.textContent;
+    if (!first && !still) {
+      const nm = ul.children[cur] && ul.children[cur].querySelector('.name'); if (nm) scramble(nm);
+      chibiEl.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-34px)', offset: .4 }, { transform: 'translateY(0)' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      stampEl.animate([{ transform: 'rotate(-5deg) scale(1.6)', opacity: 0 }, { transform: 'rotate(-5deg) scale(1)', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
+  };
+  const paintStage = now => {
+    const r = REPOS[cur]; c2.clearRect(0, 0, sw, sh); if (!r) return;
+    const a = still || paused ? .6 : now / 1000 * .6, c = Math.cos(a), s = Math.sin(a), k = Math.min(sw, sh) * .42;
+    const P = v => { const x = v[0] * c - v[2] * s, z = v[0] * s + v[2] * c, y = v[1] - .62, y2 = y * .94 - z * .34, z2 = y * .34 + z * .94, d = 3.2 / (3.2 + z2); return [Math.round(sw / 2 + x * k * d) + .5, Math.round(sh / 2 - y2 * k * d) + .5]; };
+    c2.strokeStyle = '#06110b'; c2.lineWidth = 1; c2.beginPath();
+    for (const [p, q] of shapeOf(r.name)) { const A = P(p), B = P(q); c2.moveTo(A[0], A[1]); c2.lineTo(B[0], B[1]); }
+    c2.stroke();
+    degEl.textContent = String(Math.round(a * 180 / Math.PI) % 360).padStart(3, '0') + '°';
+  };
+  const countUp = () => { const n = REPOS.length, st = performance.now(); const go = now => { const p = Math.min(1, (now - st) / 800); countEl.textContent = Math.round((1 - Math.pow(1 - p, 3)) * n); if (p < 1) requestAnimationFrame(go); }; if (still) countEl.textContent = n; else requestAnimationFrame(go); };
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !counted) { counted = true; countUp(); } }).observe(countEl);
+  onRepos2 = () => { cur = -1; fillTicker(); if (counted) countEl.textContent = REPOS.length; };
+  new ResizeObserver(sizeStage).observe(wrap); sizeStage(); fillTicker();
+
+  // 1 コマごと: 目盛り・一言・帯・舞台
+  const frame = now => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+    if (!still) {
+      const r = sayEl.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))), n = sayChars.length;
+      sayChars.forEach((sp, i) => { const a0 = i / n * .78; sp.style.setProperty('--o', Math.max(0, Math.min(1, (p - a0) / .22)).toFixed(3)); });
+      const dy = y - lastY; lastY = y; vel += (dy - vel) * .12; if (Math.abs(vel) > .6) dir = vel < 0 ? -1 : 1;
+      if (!hold && !paused) { tx -= dir * (.7 + Math.abs(vel) * .9); if (tx < -tw) tx += tw; if (tx > 0) tx -= tw; run.style.transform = `translateX(${tx.toFixed(1)}px)`; }
+    }
+    pick(); paintStage(now);
+    if (!still) requestAnimationFrame(frame);
+  };
+  if (still) { addEventListener('scroll', () => frame(0), { passive: true }); frame(0); } else requestAnimationFrame(frame);
 })();
 </script>
 </body>
