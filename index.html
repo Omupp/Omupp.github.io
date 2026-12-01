@@ -187,6 +187,8 @@ h1,h2{text-wrap:balance}
   .crt,.crt::after{animation:none}
   .say span{opacity:1;transform:none}
 }
+.outs{display:flex;gap:1.25rem}
+.end a.big + a.big{margin-top:.18em}
 </style>
 </head>
 <body>
@@ -199,7 +201,7 @@ h1,h2{text-wrap:balance}
   <div class="bar">
     <a class="brand" href="./">Omupp</a>
     <button id="ch" type="button" aria-label="チャンネルを替える">CH 00</button>
-    <a class="out" href="https://github.com/Omupp">GitHub</a>
+    <span class="outs"><a class="out" href="https://x.com/omupp_dev">X</a><a class="out" href="https://github.com/Omupp">GitHub</a></span>
   </div>
   <div id="log" aria-hidden="true"></div>
   <button id="pause" type="button" aria-label="動きを止める" aria-pressed="false"></button>
@@ -227,6 +229,7 @@ h1,h2{text-wrap:balance}
 <div class="thermal" aria-hidden="true"></div>
 <footer class="end">
   <a class="big" data-t="github.com/Omupp" href="https://github.com/Omupp">github.com/Omupp</a>
+  <a class="big" data-t="x.com/omupp_dev" href="https://x.com/omupp_dev">x.com/omupp_dev</a>
   <small>&copy; 2026 Omupp　Photo: The Met Open Access</small>
 </footer>
 
