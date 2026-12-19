@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMUPP // 2021–2026</title>
-<meta name="description" content="Omupp (Omupiyo): AIエージェントのガードレール、Discordボット、Webツールをつくっています。">
+<meta name="description" content="Omupp (Omupiyo): アプリやWebツールをつくっています。">
 <meta property="og:title" content="OMUPP // 2021–2026">
-<meta property="og:description" content="AIエージェントのガードレール、Discordボット、Webツールをつくっています。">
+<meta property="og:description" content="アプリやWebツールをつくっています。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omupp.github.io/">
 <meta property="og:image" content="https://omupp.github.io/img/ogp.png">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@omupp_dev">
 <meta name="twitter:title" content="OMUPP // 2021–2026">
-<meta name="twitter:description" content="AIエージェントのガードレール、Discordボット、Webツールをつくっています。">
+<meta name="twitter:description" content="アプリやWebツールをつくっています。">
 <meta name="twitter:image" content="https://omupp.github.io/img/ogp.png">
 <meta name="theme-color" content="#040506">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -2 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23a3ffbe' d='M7 0h2v1H7zM6 1h1v1H6z'/%3E%3Cpath fill='%2347d16c' d='M4 2h6v1H4zM2 3h10v1H2zM1 4h12v3H1zM2 7h10v1H2zM3 8h1v2H3zM8 8h1v2H8zM12 8h1v2h-1z'/%3E%3Cpath fill='%23050606' d='M4 4h1v2H4zM9 4h1v2H9z'/%3E%3C/svg%3E">
@@ -609,9 +609,14 @@ html.has-orb .orb{display:block}
 
 /* フッター: 映画エンドロール風 */
 .end{padding:clamp(4rem,8vw,6.5rem) var(--pad) 2.5rem;background:var(--bg)}
+.end-group+.end-group{margin-top:clamp(2.5rem,6vw,4rem)}
+.end-label{display:block;margin-bottom:.75rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-60)}
 .end-links{display:grid;border-top:1px solid var(--fg-20)}
+.end a.big .ico{flex:none;width:.8em;height:.8em;fill:currentColor;align-self:center}
+.end a.big .nm{flex:1 1 auto;min-width:0}
+.end a.big .sub{flex:none;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;color:var(--fg-60);text-shadow:none}
 .end a.big{
-  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  display:flex;align-items:baseline;gap:clamp(.75rem,2vw,1.5rem);
   padding:1.25rem 0;border-bottom:1px solid var(--fg-12);
   font-family:var(--font-px);
   font-size:clamp(1.35rem,5vw,4rem);line-height:1.1;
@@ -714,7 +719,7 @@ html.has-orb .orb{display:block}
     </a>
     <nav class="nav-links" aria-label="セクション移動">
       <a href="#about">プロフィール</a>
-      <a href="#works">つくったもの</a>
+      <a href="#works">作品</a>
       <a href="#links">リンク</a>
     </nav>
     <div class="ctrls">
@@ -735,7 +740,7 @@ html.has-orb .orb{display:block}
 
   <div class="hero-stage">
     <div class="hero-kicker">github.com/Omupp</div>
-    <p class="hero-jp">AIエージェントのガードレール、<wbr>ボット、<wbr>Webツールを<wbr>つくっています。</p>
+    <p class="hero-jp">アプリや<wbr>Webツールを<wbr>つくっています。</p>
 
     <div class="tl" aria-label="活動タイムライン 2021年から2026年">
       <div class="tl-top">
@@ -751,7 +756,7 @@ html.has-orb .orb{display:block}
 
     <div class="hero-actions">
       <a class="act-primary" href="https://github.com/Omupp" target="_blank" rel="noopener">GitHub</a>
-      <a class="act-sec" href="#works">つくったもの</a>
+      <a class="act-sec" href="#works">作品</a>
     </div>
   </div>
 
@@ -832,7 +837,7 @@ html.has-orb .orb{display:block}
       <div class="sec-head">
         <div class="sec-title">
           <span class="sec-num">02</span>
-          <h2>つくったもの<span id="count"></span></h2>
+          <h2>作品<span id="count"></span></h2>
         </div>
         <span class="sec-note">drag the 3d wireframe to inspect</span>
       </div>
@@ -859,9 +864,19 @@ html.has-orb .orb{display:block}
 
 <footer class="end" id="links">
   <div class="wrap">
-    <div class="end-links">
-      <a class="big" href="https://github.com/Omupp" target="_blank" rel="noopener">github.com/Omupp</a>
-      <a class="big" href="https://x.com/omupp_dev" target="_blank" rel="noopener">x.com/omupp_dev</a>
+    <div class="end-group">
+      <span class="end-label">Links</span>
+      <div class="end-links">
+        <a class="big" href="https://github.com/Omupp" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/></svg><span class="nm">GitHub</span><span class="sub">@Omupp</span></a>
+        <a class="big" href="https://x.com/omupp_dev" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/></svg><span class="nm">X</span><span class="sub">@omupp_dev</span></a>
+      </div>
+    </div>
+    <div class="end-group">
+      <span class="end-label">Shop</span>
+      <div class="end-links">
+        <a class="big" href="https://omupp.booth.pm/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/></svg><span class="nm">BOOTH</span><span class="sub">omupp.booth.pm</span></a>
+        <a class="big" href="https://apps.microsoft.com/search/publisher?name=Arugori%20Inu" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/></svg><span class="nm">Microsoft Store</span><span class="sub">Arugori Inu</span></a>
+      </div>
     </div>
     <div class="end-meta">
       <small class="end-credit">&copy; 2026 Omupp · Photos: Wikimedia Commons (CC0) — <a href="https://commons.wikimedia.org/wiki/File:Black_sand_coastline_(Unsplash).jpg" target="_blank" rel="noopener">Pierre Bouillot</a>, <a href="https://commons.wikimedia.org/wiki/File:Heceta_Beach,_United_States_(Unsplash_zMhnN9FpDBE).jpg" target="_blank" rel="noopener">Nathan Anderson</a>, <a href="https://commons.wikimedia.org/wiki/File:V%C3%ADk_in_the_winter_(Unsplash).jpg" target="_blank" rel="noopener">Patrick Crosby</a>, <a href="https://commons.wikimedia.org/wiki/File:Black_beach_at_Vik,_Iceland_(Unsplash).jpg" target="_blank" rel="noopener">Jonathan Bean</a>, <a href="https://commons.wikimedia.org/wiki/File:BlackSandBeach(byJEWaider).jpg" target="_blank" rel="noopener">Jan Erik Waider</a>, <a href="https://commons.wikimedia.org/wiki/File:Fog_on_the_seaside_(Unsplash).jpg" target="_blank" rel="noopener">Sketch the Sun</a>, <a href="https://commons.wikimedia.org/wiki/File:Green_Cliff_Calm_Sea_(Unsplash).jpg" target="_blank" rel="noopener">Blair Fraser</a>, <a href="https://commons.wikimedia.org/wiki/File:Hvitserkur_sea_stack(mellow_mix)_(Unsplash).jpg" target="_blank" rel="noopener">paul morris</a>, <a href="https://commons.wikimedia.org/wiki/File:Iceland_(Unsplash_UaVBkEWgu2g).jpg" target="_blank" rel="noopener">Joanna Kosinska</a>, <a href="https://commons.wikimedia.org/wiki/File:Morning_at_the_Canon_beach_(Unsplash).jpg" target="_blank" rel="noopener">Justin Luebke</a>, <a href="https://commons.wikimedia.org/wiki/File:Storms_At_Sea_(Unsplash).jpg" target="_blank" rel="noopener">JOHN TOWNER</a>, <a href="https://commons.wikimedia.org/wiki/File:Swallowed_in_the_Sea_(Unsplash).jpg" target="_blank" rel="noopener">Paul</a>, <a href="https://commons.wikimedia.org/wiki/File:Winter_Waves_(Unsplash).jpg" target="_blank" rel="noopener">Tim Trad</a></small>
@@ -1425,7 +1440,7 @@ html.has-orb .orb{display:block}
   };
   const shoreV = u => lineV(SEA.shore, u), walkV = u => lineV(SEA.walk, u);
   // メメが歩く範囲: 写真ごとの範囲を土台に、名前の字と重ならない水際だけ（layout で決める）
-  let memeDom = null;
+  let memeDom = null, memeTop = null;
   const memeRange = () => memeDom || (isMob() ? SEA.memeM : SEA.meme);
   const nameEl = hero.querySelector('.hero-name'), nameSpans = [...nameEl.children];
   let glyphs = [], nameFs = 0, nameBase = 0;
@@ -1445,10 +1460,17 @@ html.has-orb .orb{display:block}
   };
   const feetAt = cx => fitFeet(toScr(0, walkV(toImgU(cx)))[1]);
   function fitMeme() {
-    memeDom = null;
+    memeDom = null; memeTop = null;
     const mw = MW * memeSc(), mh = MH * memeSc(), m = 8, R = isMob() ? SEA.memeM : SEA.meme;
     // 字がメメより十分に大きい（PC）ときは、中の空きに立てるので避けない
     if (!FR || !glyphs.length || glyphs[0][3] - glyphs[0][1] > mh * 5) return;
+    // スマホ: 水の上に浮かせず、M の字の上の端に立たせる
+    const gm = glyphs[1];
+    if (gm && gm[2] - gm[0] >= mw + 4) {
+      memeTop = gm[1];
+      memeDom = [(gm[0] + mw / 2 + 2) / W, (gm[2] - mw / 2 - 2) / W];
+      return;
+    }
     const ok = x => {
       const f = feetAt(x);
       if (f > H - 40 || f < FR.hzS * H + mh) return false;
@@ -2304,9 +2326,9 @@ html.has-orb .orb{display:block}
       memeMesh.material.opacity = reveal; memeRefl.material.opacity = .2 * reveal;
       uiCam.right = W; uiCam.bottom = H; uiCam.updateProjectionMatrix();
       const sc = mob ? 2.4 : 3, mw = MW * sc, mh = MH * sc, R = memeRange();
-      const cxm = (R[0] + meme.x * (R[1] - R[0])) * W + yawCur * fr.maxPx * .3;
+      const cxm = (R[0] + meme.x * (R[1] - R[0])) * W + (memeTop == null ? yawCur * fr.maxPx * .3 : 0);
       const mx = Math.round(cxm - mw / 2);
-      const feet = Math.round(feetAt(cxm)), my = feet - mh - meme.hop * sc * .55;
+      const feet = Math.round(memeTop == null ? feetAt(cxm) : memeTop), my = feet - mh - meme.hop * sc * .55;
       memeMesh.position.set(mx + mw / 2, my + mh / 2, 0); memeMesh.scale.set(mw * meme.dir, -mh, 1);
       // 映り込みは跳ばない・向きが逆
       memeRefl.position.set(mx + mw / 2, feet + mh / 2 + 1, 0); memeRefl.scale.set(-mw * meme.dir, mh, 1);
@@ -2935,7 +2957,7 @@ html.has-orb .orb{display:block}
         break;
       }
       case 'whoami':
-        termPrint('Omupiyo (@Omupp): AIエージェントのガードレール、ボット、Webツールをつくっています。\nGitHub: https://github.com/Omupp\nX:      https://x.com/omupp_dev', 'c-ok');
+        termPrint('Omupiyo (@Omupp): アプリやWebツールをつくっています。\nGitHub: https://github.com/Omupp\nX:      https://x.com/omupp_dev', 'c-ok');
         break;
       case 'ls': case 'repos':
         ALL_REPOS.forEach((r, i) => termPrint(`[${String(i + 1).padStart(2, '0')}] ${r.name} (${r.lang || 'N/A'})`));
