@@ -1,0 +1,651 @@
+[
+ {
+  "id": "01",
+  "file": "01.jpg",
+  "fileSmall": "01-s.jpg",
+  "w": 2400,
+  "h": 1596,
+  "title": "Black sand coastline",
+  "author": "Pierre Bouillot",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_sand_coastline_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/QlCNwrdd_iA",
+  "license": "CC0",
+  "horizon": 0.64,
+  "cube": {
+   "x": 0.38,
+   "y": 0.27,
+   "size": 0.38
+  },
+  "water": {
+   "x0": 0,
+   "x1": 0.8,
+   "y0": 0.65,
+   "y1": 0.8
+  },
+  "occluder": [
+   [
+    1,
+    0.0
+   ],
+   [
+    0.9,
+    0.1
+   ],
+   [
+    0.8,
+    0.32
+   ],
+   [
+    0.73,
+    0.55
+   ],
+   [
+    0.78,
+    0.65
+   ],
+   [
+    1,
+    0.66
+   ]
+  ],
+  "mood": "storm",
+  "note": "Vík の黒い崖が右・荒れた白波・厚い雲。いまの 1 枚"
+ },
+ {
+  "id": "02",
+  "file": "02.jpg",
+  "fileSmall": "02-s.jpg",
+  "w": 2400,
+  "h": 1602,
+  "title": "Heceta Beach",
+  "author": "Nathan Anderson",
+  "source": "https://commons.wikimedia.org/wiki/File:Heceta_Beach,_United_States_(Unsplash_zMhnN9FpDBE).jpg",
+  "original": "https://unsplash.com/photos/zMhnN9FpDBE",
+  "license": "CC0",
+  "horizon": 0.595,
+  "cube": {
+   "x": 0.66,
+   "y": 0.3,
+   "size": 0.4
+  },
+  "water": {
+   "x0": 0.55,
+   "x1": 1,
+   "y0": 0.6,
+   "y1": 0.78
+  },
+  "occluder": [
+   [
+    0.33,
+    0.85
+   ],
+   [
+    0.4,
+    0.72
+   ],
+   [
+    0.49,
+    0.64
+   ],
+   [
+    0.56,
+    0.68
+   ],
+   [
+    0.68,
+    0.8
+   ],
+   [
+    0.84,
+    0.9
+   ],
+   [
+    0.84,
+    0.96
+   ],
+   [
+    0.33,
+    0.96
+   ]
+  ],
+  "mood": "calm",
+  "note": "長秒露光。左に緑の岬・手前に苔の岩。空は青が強い"
+ },
+ {
+  "id": "03",
+  "file": "03.jpg",
+  "fileSmall": "03-s.jpg",
+  "w": 2400,
+  "h": 1600,
+  "title": "Vík in the winter",
+  "author": "Patrick Crosby",
+  "source": "https://commons.wikimedia.org/wiki/File:V%C3%ADk_in_the_winter_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/76f3RRsquPw",
+  "license": "CC0",
+  "horizon": 0.79,
+  "cube": {
+   "x": 0.5,
+   "y": 0.28,
+   "size": 0.42
+  },
+  "water": null,
+  "occluder": [
+   [
+    1,
+    0.57
+   ],
+   [
+    0.94,
+    0.6
+   ],
+   [
+    0.85,
+    0.7
+   ],
+   [
+    0.76,
+    0.77
+   ],
+   [
+    0.68,
+    0.83
+   ],
+   [
+    1,
+    0.84
+   ]
+  ],
+  "mood": "storm",
+  "note": "白黒の写真。水平線が低い（0.79）が空が劇的。右に黒い崖"
+ },
+ {
+  "id": "04",
+  "file": "04.jpg",
+  "fileSmall": "04-s.jpg",
+  "w": 2400,
+  "h": 1281,
+  "title": "Black beach at Vik, Iceland",
+  "author": "Jonathan Bean",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_beach_at_Vik,_Iceland_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/GfKB3h8484g",
+  "license": "CC0",
+  "horizon": 0.387,
+  "cube": {
+   "x": 0.62,
+   "y": 0.17,
+   "size": 0.28
+  },
+  "water": {
+   "x0": 0.3,
+   "x1": 1,
+   "y0": 0.39,
+   "y1": 0.62
+  },
+  "occluder": [
+   [
+    0.26,
+    0.625
+   ],
+   [
+    0.28,
+    0.45
+   ],
+   [
+    0.31,
+    0.35
+   ],
+   [
+    0.35,
+    0.35
+   ],
+   [
+    0.37,
+    0.45
+   ],
+   [
+    0.37,
+    0.625
+   ]
+  ],
+  "mood": "storm",
+  "note": "下 2 割を切って水平線を 0.39 に上げた。長秒露光の白波・岩柱・左遠くに崖"
+ },
+ {
+  "id": "05",
+  "file": "05.jpg",
+  "fileSmall": "05-s.jpg",
+  "w": 2400,
+  "h": 1602,
+  "title": "Black Sand Beach",
+  "author": "Jan Erik Waider",
+  "source": "https://commons.wikimedia.org/wiki/File:BlackSandBeach(byJEWaider).jpg",
+  "original": "https://unsplash.com/photos/-6MX_oWOu7s",
+  "license": "CC0",
+  "horizon": 0.56,
+  "cube": {
+   "x": 0.2,
+   "y": 0.22,
+   "size": 0.35
+  },
+  "water": null,
+  "occluder": [
+   [
+    1,
+    0.0
+   ],
+   [
+    0.85,
+    0.0
+   ],
+   [
+    0.72,
+    0.15
+   ],
+   [
+    0.58,
+    0.28
+   ],
+   [
+    0.45,
+    0.5
+   ],
+   [
+    0.42,
+    0.57
+   ],
+   [
+    1,
+    0.57
+   ]
+  ],
+  "mood": "storm",
+  "note": "右に霧をまとった黒い崖・砕ける波・遠くに岩柱。手前の砂は暗い"
+ },
+ {
+  "id": "06",
+  "file": "06.jpg",
+  "fileSmall": "06-s.jpg",
+  "w": 2400,
+  "h": 1800,
+  "title": "Fog on the seaside",
+  "author": "Sketch the Sun",
+  "source": "https://commons.wikimedia.org/wiki/File:Fog_on_the_seaside_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/eW8d0a0hd6I",
+  "license": "CC0",
+  "horizon": 0.49,
+  "cube": {
+   "x": 0.62,
+   "y": 0.26,
+   "size": 0.34
+  },
+  "water": {
+   "x0": 0.52,
+   "x1": 1,
+   "y0": 0.5,
+   "y1": 0.68
+  },
+  "occluder": [
+   [
+    0,
+    0.2
+   ],
+   [
+    0.15,
+    0.2
+   ],
+   [
+    0.3,
+    0.38
+   ],
+   [
+    0.35,
+    0.5
+   ],
+   [
+    0.5,
+    0.57
+   ],
+   [
+    0.6,
+    0.7
+   ],
+   [
+    0.55,
+    0.82
+   ],
+   [
+    0.45,
+    0.95
+   ],
+   [
+    0,
+    1.0
+   ]
+  ],
+  "mood": "fog",
+  "note": "左に大きな黒い岩・霧の薄灰色の空・右に静かな海。空が明るい"
+ },
+ {
+  "id": "07",
+  "file": "07.jpg",
+  "fileSmall": "07-s.jpg",
+  "w": 2400,
+  "h": 1344,
+  "title": "Green Cliff Calm Sea",
+  "author": "Blair Fraser",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_Cliff_Calm_Sea_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/3-1cgxIqQe8",
+  "license": "CC0",
+  "horizon": 0.49,
+  "cube": {
+   "x": 0.32,
+   "y": 0.27,
+   "size": 0.38
+  },
+  "water": {
+   "x0": 0,
+   "x1": 0.7,
+   "y0": 0.5,
+   "y1": 0.95
+  },
+  "occluder": [
+   [
+    1,
+    0.48
+   ],
+   [
+    0.72,
+    0.49
+   ],
+   [
+    0.7,
+    0.6
+   ],
+   [
+    0.67,
+    0.68
+   ],
+   [
+    0.72,
+    0.8
+   ],
+   [
+    0.8,
+    0.95
+   ],
+   [
+    1,
+    0.95
+   ]
+  ],
+  "mood": "dusk",
+  "note": "静かな夕暮れ・右に黒い断崖・左上にうっすら橙の雲と月。16:9"
+ },
+ {
+  "id": "08",
+  "file": "08.jpg",
+  "fileSmall": "08-s.jpg",
+  "w": 2400,
+  "h": 1362,
+  "title": "Hvitserkur sea stack (mellow mix)",
+  "author": "paul morris",
+  "source": "https://commons.wikimedia.org/wiki/File:Hvitserkur_sea_stack(mellow_mix)_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/-LRuNvY8W7Q",
+  "license": "CC0",
+  "horizon": 0.671,
+  "cube": {
+   "x": 0.25,
+   "y": 0.3,
+   "size": 0.4
+  },
+  "water": {
+   "x0": 0,
+   "x1": 1,
+   "y0": 0.67,
+   "y1": 1
+  },
+  "occluder": [
+   [
+    0.44,
+    0.671
+   ],
+   [
+    0.5,
+    0.506
+   ],
+   [
+    0.53,
+    0.376
+   ],
+   [
+    0.57,
+    0.318
+   ],
+   [
+    0.6,
+    0.176
+   ],
+   [
+    0.62,
+    0.141
+   ],
+   [
+    0.7,
+    0.176
+   ],
+   [
+    0.75,
+    0.294
+   ],
+   [
+    0.82,
+    0.376
+   ],
+   [
+    0.84,
+    0.553
+   ],
+   [
+    0.87,
+    0.682
+   ],
+   [
+    0.7,
+    0.647
+   ],
+   [
+    0.6,
+    0.671
+   ]
+  ],
+  "mood": "fog",
+  "note": "Hvitserkur の岩のアーチ。上 15% を切って水平線を 0.67 に。空は明るい灰色・水面は鏡のよう"
+ },
+ {
+  "id": "09",
+  "file": "09.jpg",
+  "fileSmall": "09-s.jpg",
+  "w": 2400,
+  "h": 1602,
+  "title": "Iceland",
+  "author": "Joanna Kosinska",
+  "source": "https://commons.wikimedia.org/wiki/File:Iceland_(Unsplash_UaVBkEWgu2g).jpg",
+  "original": "https://unsplash.com/photos/UaVBkEWgu2g",
+  "license": "CC0",
+  "horizon": 0.465,
+  "cube": {
+   "x": 0.55,
+   "y": 0.22,
+   "size": 0.3
+  },
+  "water": {
+   "x0": 0,
+   "x1": 1,
+   "y0": 0.48,
+   "y1": 0.6
+  },
+  "occluder": null,
+  "mood": "storm",
+  "note": "荒れた波と黒い砂浜・低い雲。岩・崖は無し。構図は 1 枚目に近い"
+ },
+ {
+  "id": "10",
+  "file": "10.jpg",
+  "fileSmall": "10-s.jpg",
+  "w": 2400,
+  "h": 1602,
+  "title": "Morning at the Canon beach",
+  "author": "Justin Luebke",
+  "source": "https://commons.wikimedia.org/wiki/File:Morning_at_the_Canon_beach_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/T12tlLGd3EE",
+  "license": "CC0",
+  "horizon": 0.56,
+  "cube": {
+   "x": 0.3,
+   "y": 0.2,
+   "size": 0.34
+  },
+  "water": {
+   "x0": 0,
+   "x1": 1,
+   "y0": 0.6,
+   "y1": 0.78
+  },
+  "occluder": null,
+  "mood": "storm",
+  "note": "Haystack Rock と遠い山・厚い雲・濡れた砂に空が映る。右の遠くの人 2 人を消した"
+ },
+ {
+  "id": "11",
+  "file": "11.jpg",
+  "fileSmall": "11-s.jpg",
+  "w": 2400,
+  "h": 1600,
+  "title": "Storms At Sea",
+  "author": "JOHN TOWNER",
+  "source": "https://commons.wikimedia.org/wiki/File:Storms_At_Sea_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/FD_sabE544U",
+  "license": "CC0",
+  "horizon": 0.505,
+  "cube": {
+   "x": 0.5,
+   "y": 0.25,
+   "size": 0.38
+  },
+  "water": {
+   "x0": 0,
+   "x1": 1,
+   "y0": 0.52,
+   "y1": 1.0
+  },
+  "occluder": null,
+  "mood": "fog",
+  "note": "霧と荒れた海だけ。岩・崖は無し。水面の質感が主役"
+ },
+ {
+  "id": "12",
+  "file": "12.jpg",
+  "fileSmall": "12-s.jpg",
+  "w": 2400,
+  "h": 1799,
+  "title": "Swallowed in the Sea",
+  "author": "Paul",
+  "source": "https://commons.wikimedia.org/wiki/File:Swallowed_in_the_Sea_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/_BBlUJR8bxs",
+  "license": "CC0",
+  "horizon": 0.42,
+  "cube": {
+   "x": 0.5,
+   "y": 0.17,
+   "size": 0.3
+  },
+  "water": {
+   "x0": 0,
+   "x1": 1,
+   "y0": 0.43,
+   "y1": 1.0
+  },
+  "occluder": null,
+  "mood": "fog",
+  "note": "霧の凪いだ海。岩・崖は無し。小さな帆船を消した（水平線が少し低い）"
+ },
+ {
+  "id": "13",
+  "file": "13.jpg",
+  "fileSmall": "13-s.jpg",
+  "w": 2400,
+  "h": 1600,
+  "title": "Winter Waves",
+  "author": "Tim Trad",
+  "source": "https://commons.wikimedia.org/wiki/File:Winter_Waves_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/2QJkmPlrSLQ",
+  "license": "CC0",
+  "horizon": 0.5,
+  "cube": {
+   "x": 0.72,
+   "y": 0.22,
+   "size": 0.3
+  },
+  "water": {
+   "x0": 0.2,
+   "x1": 1,
+   "y0": 0.5,
+   "y1": 0.6
+  },
+  "occluder": [
+   [
+    0,
+    0.24
+   ],
+   [
+    0.03,
+    0.27
+   ],
+   [
+    0.07,
+    0.35
+   ],
+   [
+    0.12,
+    0.43
+   ],
+   [
+    0.18,
+    0.5
+   ],
+   [
+    0,
+    0.52
+   ]
+  ],
+  "mood": "fog",
+  "note": "Reynisdrangar の岩柱・霧・黒い小石の浜。浜の人 1 人を消した"
+ },
+ {
+  "id": "14",
+  "file": "14.jpg",
+  "fileSmall": "14-s.jpg",
+  "w": 2400,
+  "h": 1600,
+  "title": "The Black Sand Beach",
+  "author": "Tim Trad",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Black_Sand_Beach_(Unsplash).jpg",
+  "original": "https://unsplash.com/photos/NbR1rYBkyrg",
+  "license": "CC0",
+  "horizon": 0.385,
+  "cube": {
+   "x": 0.55,
+   "y": 0.18,
+   "size": 0.28
+  },
+  "water": {
+   "x0": 0,
+   "x1": 0.5,
+   "y0": 0.4,
+   "y1": 0.75
+  },
+  "occluder": null,
+  "mood": "calm",
+  "note": "崖の上から見下ろした黒い砂州と青い海・曇り。全体に暗い。水平線は 0.385"
+ }
+]
